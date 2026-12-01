@@ -40,6 +40,7 @@
 - [Bộ gõ tiếng Việt - Fcitx5 Lotus](#bộ-gõ-tiếng-việt---fcitx5-lotus)
 - [Cài đặt fastfetch](#cài-đặt-fastfetch)
 - [Cài đặt btop](#cài-đặt-btop)
+- [Cài đặt RustDesk](#cài-đặt-rustdesk)
 - [Terminal](#terminal)
   - [Terminator](#terminator)
   - [Terminology](#terminology)
@@ -1440,6 +1441,36 @@ btop
 </p>
 
 Tham khảo: https://github.com/aristocratos/btop#installation
+
+## Cài đặt RustDesk
+
+[RustDesk](https://github.com/rustdesk/rustdesk) là ứng dụng điều khiển máy tính từ xa mã nguồn mở. Script bên dưới tự nhận diện distro và kiến trúc, tải bản stable mới nhất từ [GitHub Releases](https://github.com/rustdesk/rustdesk/releases/latest) theo mặc định, rồi cài bằng gói native. Có thể chỉ định version cụ thể bằng `--version`. Fedora/Nobara được ưu tiên dùng RPM qua `dnf`; Debian/Ubuntu dùng DEB qua `apt`. Hỗ trợ `x86_64` và `aarch64`.
+
+Mặc định cài bản mới nhất:
+
+```sh
+bash ./install_RustDesk.sh
+```
+
+Hoặc chỉ định version, ví dụ:
+
+```sh
+bash ./install_RustDesk.sh --version 1.5.3
+```
+
+**Lưu ý về Wayland/X11:** RustDesk có hỗ trợ Wayland thử nghiệm từ phiên bản 1.2.0; không cần chuyển sang X11 để dùng thông thường. Nếu gặp lỗi chia sẻ hoặc điều khiển màn hình trên Wayland, có thể thử đăng nhập phiên X11. Muốn truy cập màn hình đăng nhập sau khi máy khởi động lại hoặc người dùng đăng xuất thì vẫn cần X11. Xem [hướng dẫn Linux chính thức](https://rustdesk.com/docs/en/client/linux/#x11-required) để biết chi tiết.
+
+### Ảnh giao diện RustDesk
+
+Ảnh được lấy từ mục [Screenshots](https://github.com/rustdesk/rustdesk#screenshots) của repository chính thức:
+
+![RustDesk Connection Manager](./images/rustdesk-connection-manager.png)
+
+![RustDesk kết nối tới máy Windows](./images/rustdesk-connected-windows.png)
+
+![Truyền tệp bằng RustDesk](./images/rustdesk-file-transfer.png)
+
+![TCP tunneling trong RustDesk](./images/rustdesk-tcp-tunneling.png)
 
 ## Terminal
 
