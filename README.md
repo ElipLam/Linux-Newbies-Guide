@@ -7,6 +7,7 @@
   - [Kiểm tra Display Server](#kiểm-tra-display-server)
   - [Kiểm tra các gói đã cài đặt](#kiểm-tra-các-gói-đã-cài-đặt)
   - [Bật gợi ý lệnh command-not-found](#bật-gợi-ý-lệnh-command-not-found)
+  - [Đồng bộ thời gian giữa Linux và Windows](#đồng-bộ-thời-gian-giữa-linux-và-windows)
 - [Thao tác với kho lưu trữ (repositories)](#thao-tác-với-kho-lưu-trữ-repositories)
   - [Thêm repositories](#thêm-repositories)
   - [Kích hoạt repositories](#kích-hoạt-repositories)
@@ -258,6 +259,40 @@ macOS không tích hợp sẵn cơ sở dữ liệu này. Có thể cài thông 
 ```sh
 brew tap homebrew/command-not-found
 ```
+
+### Đồng bộ thời gian giữa Linux và Windows
+
+Khi cài Linux song song với Windows, đồng hồ có thể bị lệch vài giờ sau khi chuyển qua lại giữa hai hệ điều hành. Nguyên nhân thường là cách mỗi hệ điều hành đọc đồng hồ phần cứng (RTC). Dù `timedatectl` báo `RTC in local TZ: yes` trên cả hai hệ điều hành, Windows vẫn có thể hiển thị giờ UTC khi khởi động dual-boot. Trường hợp này có thể khắc phục bằng cách đặt Linux dùng giờ địa phương cho RTC.
+
+Kiểm tra cấu hình RTC trên Linux:
+
+```sh
+timedatectl status
+```
+
+Nếu giờ Windows bị lệch về UTC trong khi múi giờ đã đặt đúng, hãy chạy lệnh sau trên Linux:
+
+```sh
+sudo timedatectl set-local-rtc 1 --adjust-system-clock
+```
+
+Lệnh này đặt Linux diễn giải RTC là giờ địa phương và điều chỉnh đồng hồ hệ thống theo đó. Sau khi chạy, khởi động lại hoặc chuyển qua lại giữa Windows và Linux để kiểm tra cả hai đều hiển thị đúng giờ địa phương. Giữ nguyên múi giờ địa phương và bật đồng bộ thời gian tự động qua mạng (NTP) trong từng hệ điều hành.
+
+**Phương án khác:** có thể giữ RTC theo UTC và cấu hình Windows nhận biết UTC. Trong Windows, mở **Command Prompt với quyền Administrator** và chạy:
+
+```bat
+reg add "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\TimeZoneInformation" /v RealTimeIsUniversal /t REG_DWORD /d 1 /f
+```
+
+Khởi động lại Windows rồi kiểm tra giờ. Cấu hình Windows dùng UTC không cần thiết nếu lệnh `set-local-rtc 1` đã giúp cả hai hệ điều hành hiển thị đúng giờ.
+
+Để hoàn tác và đưa Linux về cách mặc định dùng UTC cho RTC:
+
+```sh
+sudo timedatectl set-local-rtc 0 --adjust-system-clock
+```
+
+Lưu ý: RTC theo giờ địa phương có thể phức tạp hơn khi đổi giờ mùa hè (DST) hoặc thay đổi múi giờ. Tuy nhiên, nếu dual-boot của bạn gặp đúng hiện tượng Windows hiển thị UTC và lệnh trên khắc phục được, đây là cách nên dùng cho cấu hình đó. Không cần đồng thời áp dụng cả hai phương án.
 
 ## Thao tác với kho lưu trữ (repositories)
 
